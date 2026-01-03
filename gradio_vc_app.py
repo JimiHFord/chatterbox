@@ -1,6 +1,17 @@
+import logging
 import torch
-import gradio as gr
 from chatterbox.vc import ChatterboxVC
+
+logger = logging.getLogger(__name__)
+
+try:
+    import gradio as gr
+except ImportError:
+    logger.error(
+        "Gradio is required to run this application. "
+        "Install it with: uv sync --extra gradio"
+    )
+    raise
 
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"

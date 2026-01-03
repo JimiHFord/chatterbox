@@ -193,7 +193,10 @@ class ChineseCangjieConverter:
             from spacy_pkuseg import pkuseg
             self.segmenter = pkuseg()
         except ImportError:
-            logger.warning("pkuseg not available - Chinese segmentation will be skipped")
+            logger.warning(
+                "Chinese support requires 'spacy-pkuseg' - Chinese segmentation will be skipped. "
+                "Install it with: uv sync --extra chinese"
+            )
             self.segmenter = None
     
     def _cangjie_encode(self, glyph: str):
